@@ -1,0 +1,20 @@
+[package]
+name = "pq-seal-web"
+description = "Verify and seal in the browser (pure Rust, compiled to WebAssembly)"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/sombrero-labs/post-quantum-seal"
+publish = false
+
+[dependencies]
+cms = "0.2.3"
+const-oid = "0.9"
+der = { version = "0.7", features = ["derive", "oid"] }
+ml-dsa = { version = "0.1.2", default-features = false, features = ["alloc"] }
+sha2 = "0.10"
+wasm-bindgen = "0.2.130"
+x509-cert = { version = "0.2", features = ["pem"] }
+
+[lib]
+crate-type = ["cdylib", "rlib"]

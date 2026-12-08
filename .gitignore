@@ -1,0 +1,9 @@
+/target
+/web/dist
+
+# Local Claude Code settings and hooks
+/.claude/
+
+# Private keys must never be committed
+*.key
+*.p12

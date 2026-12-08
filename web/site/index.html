@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sealed today. Trustworthy in 2035. · pq-seal</title>
+  <meta name="description" content="Seal a document with post-quantum cryptography (ML-DSA-65, NIST FIPS 204) and verify it, right in your browser.">
+
+  <!-- Link previews (LinkedIn, Slack, X...). Absolute URLs: previews don't resolve relative ones. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sombrero-labs.github.io/post-quantum-seal/">
+  <meta property="og:title" content="Sellado hoy. Confiable en 2035.">
+  <meta property="og:description" content="Sella y verifica documentos con criptografía post-cuántica (ML-DSA, NIST FIPS 204), directamente en tu navegador.">
+  <meta property="og:image" content="https://sombrero-labs.github.io/post-quantum-seal/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Sellado hoy. Confiable en 2035. Sello post-cuántico ML-DSA-65.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <p class="eyebrow">ML-DSA-65 · NIST FIPS 204</p>
+      <h1 data-i18n="title">Sealed today. Trustworthy in 2035.</h1>
+      <p class="lede" data-i18n="lede">Seal documents with post-quantum cryptography, or verify their seals.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-verify" aria-controls="panel-verify" data-i18n="tabVerify">Verify</button>
+      <button type="button" role="tab" id="tab-seal" aria-controls="panel-seal" data-i18n="tabSeal">Seal</button>
+    </nav>
+
+    <!-- ===================================== Verify ===================================== -->
+    <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify">
+      <div class="inputs drop-target">
+        <label class="slot" data-slot="document">
+          <input type="file" hidden>
+          <span class="slot-title" data-i18n="docTitle">Document</span>
+          <span class="slot-file"></span>
+        </label>
+        <label class="slot" data-slot="seal">
+          <input type="file" accept=".p7s,application/pkcs7-signature" hidden>
+          <span class="slot-title" data-i18n="sealTitle">Seal (.p7s)</span>
+          <span class="slot-file"></span>
+        </label>
+      </div>
+
+      <p class="trust">
+        <span data-i18n="issuerCert">Issuer certificate:</span>
+        <strong id="cert-name"></strong>
+        <span aria-hidden="true">·</span>
+        <label class="link">
+          <input type="file" id="cert-input" accept=".crt,.pem,.cer,.der" hidden>
+          <span data-i18n="otherIssuer">Issued by someone else? Load their .crt</span>
+        </label>
+      </p>
+
+      <div class="actions">
+        <button type="button" id="example" class="primary" data-i18n="tryExample">Try the example</button>
+        <button type="button" id="tamper" disabled data-i18n="tamper">Tamper with one byte</button>
+        <button type="button" id="reset" data-i18n="reset">Reset</button>
+      </div>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="verdict">
+          <span class="icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="verdict-title"></h2>
+            <p id="verdict-message"></p>
+            <button type="button" id="load-issuer" class="inline" hidden data-i18n="loadIssuer">Load the issuer's .crt</button>
+          </div>
+        </div>
+        <dl>
+          <dt data-i18n="signer">Issued by</dt><dd id="r-signer"></dd>
+          <dt data-i18n="time">Signing time (claimed)</dt><dd id="r-time"></dd>
+          <dt>SHA-512</dt><dd id="r-hash" class="mono"></dd>
+        </dl>
+      </section>
+    </section>
+
+    <!-- ====================================== Seal ====================================== -->
+    <section id="panel-seal" role="tabpanel" aria-labelledby="tab-seal" hidden>
+      <div class="inputs single drop-target">
+        <label class="slot" id="seal-doc-slot">
+          <input type="file" id="seal-doc-input" hidden>
+          <span class="slot-title" data-i18n="docToSeal">Document to seal</span>
+          <span class="slot-file"></span>
+        </label>
+      </div>
+
+      <p class="trust" data-i18n="ephemeralNote">Your browser creates a one-time ML-DSA-65 key, seals, and discards it.</p>
+
+      <div class="actions">
+        <button type="button" id="seal-button" class="primary" disabled data-i18n="sealButton">Seal document</button>
+      </div>
+
+      <section id="seal-result" class="result valid" hidden aria-live="polite">
+        <div class="verdict">
+          <span class="icon" aria-hidden="true"></span>
+          <div>
+            <h2 data-i18n="sealedTitle">Document sealed</h2>
+            <p data-i18n="sealedMessage">The key was discarded: no one can seal again with it, not even you.</p>
+          </div>
+        </div>
+        <dl>
+          <dt data-i18n="signer">Issued by</dt><dd id="s-issuer"></dd>
+          <dt data-i18n="time">Signing time (claimed)</dt><dd id="s-time"></dd>
+          <dt>SHA-512</dt><dd id="s-hash" class="mono"></dd>
+        </dl>
+        <div class="actions compact">
+          <button type="button" id="verify-now" class="primary" data-i18n="verifyNow">Verify it now →</button>
+          <a class="button" id="download-seal" download data-i18n="downloadSeal">Download seal (.p7s)</a>
+          <a class="button" id="download-cert" download data-i18n="downloadCert">Download certificate (.crt)</a>
+        </div>
+        <p class="share-note" data-i18n="shareNote">To let others verify it, share all three: the document, the seal (.p7s) and the certificate (.crt).</p>
+      </section>
+    </section>
+
+    <footer>
+      <span data-i18n="local">Runs locally in your browser (Rust → WebAssembly).</span>
+      <a id="repo" hidden data-i18n="source">Source code</a>
+      <details>
+        <summary data-i18n="cli">Prefer the terminal?</summary>
+        <p data-i18n="cliHint">With OpenSSL 3.5 or newer:</p>
+        <code>openssl cms -verify -binary -inform DER -in doc.pdf.p7s -content doc.pdf -CAfile platform-pq.crt -purpose any -out /dev/null</code>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[package]
+name = "pq-seal"
+description = "Proof of concept: post-quantum seal (ML-DSA-65, FIPS 204) for any document"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/sombrero-labs/post-quantum-seal"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+foreign-types = "0.3"
+openssl = { version = "0.10.82", features = ["vendored"] }
+openssl-sys = "0.9.118"
+
+[workspace]
+members = ["web"]
+
+# Small WebAssembly build for the web verifier (see web/build.sh)
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1

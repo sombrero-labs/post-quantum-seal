@@ -1,0 +1,39 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 426 >>
+stream
+BT
+/F1 20 Tf 1 0 0 1 72 760 Tm (Sample Agreement) Tj
+/F1 12 Tf 1 0 0 1 72 726 Tm (This document exists only to demonstrate a post-quantum seal.) Tj
+/F1 12 Tf 1 0 0 1 72 700 Tm (It carries no legal value and contains no real data.) Tj
+/F1 12 Tf 1 0 0 1 72 674 Tm () Tj
+/F1 12 Tf 1 0 0 1 72 648 Tm (Sealed with ML-DSA-65 (NIST FIPS 204).) Tj
+/F1 12 Tf 1 0 0 1 72 622 Tm (Verify it yourself with OpenSSL 3.5+ (see README).) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000718 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+788
+%%EOF

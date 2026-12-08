@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # Builds the CLI with vendored OpenSSL 3.x, so ML-DSA is available even on runners whose
+      # system OpenSSL is older.
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Verify the bundled example with the CLI
+        run: cargo run --release -- verify examples/sample-agreement.pdf --cert examples/platform-pq.crt
